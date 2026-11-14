@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Item | Campus Lost & Found</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JavaScript -->
+    <script src="js/api.js" defer></script>
+    <script src="js/report.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+
+            <img
+                src="./assets/saiuniversity-logo.png"
+                alt="Sai University Logo"
+                class="university-logo">
+
+            <span class="logo-text">
+                <strong>SAI UNIVERSITY</strong>
+                <small>CAMPUS LOST & FOUND</small>
+            </span>
+
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#items">Explore Items</a>
+            <a href="report.html" class="active">Report an Item</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+
+        <a href="auth.html" class="btn btn-outline login-link">
+            Login
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- Page Introduction -->
+        <section class="report-hero">
+
+            <p class="eyebrow">HELP YOUR CAMPUS COMMUNITY</p>
+
+            <h1>
+                Every lost item
+                <span>deserves a second chance.</span>
+            </h1>
+
+            <p>
+                Tell us what happened. Your report could help reconnect
+                a student with something important.
+            </p>
+
+        </section>
+
+
+        <!-- Report Form Section -->
+        <section class="form-section">
+
+            <div class="form-heading">
+
+                <p class="eyebrow">ITEM REPORT</p>
+
+                <h2>Share the <span>details.</span></h2>
+
+                <p>
+                    Complete the form below with accurate information.
+                    Fields marked with * are required.
+                </p>
+
+            </div>
+
+
+            <form id="reportForm" class="item-form">
+
+                <!-- Report Type -->
+                <div class="form-group full-width">
+
+                    <label for="itemType">
+                        What would you like to report? *
+                    </label>
+
+                    <select id="itemType" name="type" required>
+                        <option value="">Select report type</option>
+                        <option value="lost">I lost an item</option>
+                        <option value="found">I found an item</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Item Name -->
+                <div class="form-group">
+
+                    <label for="itemName">Item Name *</label>
+
+                    <input
+                        type="text"
+                        id="itemName"
+                        name="itemName"
+                        placeholder="e.g. Student ID card"
+                        minlength="2"
+                        maxlength="100"
+                        required>
+
+                </div>
+
+
+                <!-- Category -->
+                <div class="form-group">
+
+                    <label for="itemCategory">Category *</label>
+
+                    <select id="itemCategory" name="category" required>
+                        <option value="">Select category</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="id-cards">ID Cards</option>
+                        <option value="books">Books & Notes</option>
+                        <option value="bags">Bags</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="form-group full-width">
+
+                    <label for="itemDescription">Description *</label>
+
+                    <textarea
+                        id="itemDescription"
+                        name="description"
+                        placeholder="Describe the item and any details that may help identify it."
+                        minlength="5"
+                        maxlength="1000"
+                        required></textarea>
+
+                </div>
+
+
+                <!-- Location -->
+                <div class="form-group">
+
+                    <label for="itemLocation">Campus Location *</label>
+
+                    <select id="itemLocation" name="location" required>
+                        <option value="">Select location</option>
+                        <option value="library">Library</option>
+                        <option value="classroom">Classroom</option>
+                        <option value="cafeteria">Cafeteria</option>
+                        <option value="auditorium">Auditorium</option>
+                        <option value="sports-ground">Sports Ground</option>
+                        <option value="parking-area">Parking Area</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Date -->
+                <div class="form-group">
+
+                    <label for="itemDate">Date Lost or Found *</label>
+
+                    <input
+                        type="date"
+                        id="itemDate"
+                        name="date"
+                        required>
+
+                </div>
+
+
+                <!-- Optional Image URL -->
+                <div class="form-group full-width">
+
+                    <label for="itemImage">Item Image URL (Optional)</label>
+
+                    <input
+                        type="url"
+                        id="itemImage"
+                        name="image"
+                        placeholder="Paste an image URL here">
+
+                    <small>
+                        Add a direct image link if you have one.
+                        Image file uploads can be added later.
+                    </small>
+
+                </div>
+
+
+                <!-- Additional Information -->
+                <div class="form-group full-width">
+
+                    <label for="additionalDetails">
+                        Additional Information (Optional)
+                    </label>
+
+                    <textarea
+                        id="additionalDetails"
+                        name="additionalDetails"
+                        placeholder="Add any other useful information."
+                        maxlength="1000"></textarea>
+
+                </div>
+
+
+                <!-- Confirmation -->
+                <div class="form-group full-width checkbox-group">
+
+                    <input
+                        type="checkbox"
+                        id="reportConfirmation"
+                        name="confirmation"
+                        required>
+
+                    <label for="reportConfirmation">
+                        I confirm that the information provided is accurate.
+                    </label>
+
+                </div>
+
+
+                <!-- Submit Button -->
+                <div class="form-group full-width">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary form-submit">
+                        Submit Report →
+                    </button>
+
+                    <p
+                        id="reportMessage"
+                        class="form-message"
+                        aria-live="polite"></p>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Claim Section -->
+        <section class="claim-section">
+
+            <div class="claim-content">
+
+                <p class="eyebrow">FOUND YOUR BELONGINGS?</p>
+
+                <h2>Think an item belongs to you?</h2>
+
+                <p>
+                    Browse reported found items and submit a claim
+                    with information that helps verify ownership.
+                </p>
+
+                <a href="index.html#items" class="btn btn-primary">
+                    Browse Found Items →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Sai University | Campus Lost & Found Portal.
+            </p>
+
+            <a href="index.html">Return to Home ↑</a>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

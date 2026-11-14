@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Campus Lost & Found</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/api.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+
+            <img
+                src="./assets/saiuniversity-logo.png"
+                alt="Sai University Logo"
+                class="university-logo">
+
+            <span class="logo-text">
+                <strong>SAI UNIVERSITY</strong>
+                <small>CAMPUS LOST & FOUND</small>
+            </span>
+
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#items">Explore Items</a>
+            <a href="report.html">Report an Item</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+        </nav>
+
+        <button type="button" id="logoutButton" class="btn btn-outline">
+            Logout
+        </button>
+
+    </header>
+
+
+    <main class="dashboard-page">
+
+        <!-- Dashboard Introduction -->
+        <section class="dashboard-hero">
+
+            <p class="eyebrow">YOUR CAMPUS ACCOUNT</p>
+
+            <h1>
+                Your dashboard,
+                <span>your updates.</span>
+            </h1>
+
+            <p>
+                Manage your reports, follow claim updates,
+                and help reunite belongings with their owners.
+            </p>
+
+        </section>
+
+
+        <!-- User Information -->
+        <section class="dashboard-welcome">
+
+            <div>
+                <p class="eyebrow">WELCOME BACK</p>
+
+                <h2 id="userName">Loading your account...</h2>
+
+                <p id="userEmail">Loading account details...</p>
+            </div>
+
+            <a href="report.html" class="btn btn-primary">
+                + New Report
+            </a>
+
+        </section>
+
+
+        <!-- Student Dashboard -->
+        <section id="studentDashboard" class="dashboard-content">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">STUDENT SPACE</p>
+
+                    <h2>My activity</h2>
+
+                    <p>
+                        Keep track of your lost and found reports
+                        and the claims you have submitted.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- Student Statistics -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span class="stat-label">My Reports</span>
+                    <strong id="myReportsCount">0</strong>
+                    <p>Items reported by you</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">My Claims</span>
+                    <strong id="myClaimsCount">0</strong>
+                    <p>Claims submitted by you</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Pending Claims</span>
+                    <strong id="pendingClaimsCount">0</strong>
+                    <p>Awaiting a decision</p>
+                </article>
+
+            </div>
+
+
+            <!-- My Reported Items -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My reported items</h2>
+
+                        <p>
+                            View the items you have reported.
+                        </p>
+                    </div>
+
+                    <a href="report.html" class="text-link">
+                        Add Report →
+                    </a>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="myReportsTable">
+
+                            <tr>
+                                <td colspan="4">
+                                    Your reports will appear here.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- My Submitted Claims -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My claims</h2>
+
+                        <p>
+                            Check the progress of your claims.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Submitted On</th>
+                                <th>Claim Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="myClaimsTable">
+
+                            <tr>
+                                <td colspan="3">
+                                    Your claims will appear here.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Claims Received for Found Items -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Claims received</h2>
+
+                        <p>
+                            Review claims submitted by students
+                            for items you reported as found.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Found Item</th>
+                                <th>Claimant</th>
+                                <th>Ownership Details</th>
+                                <th>Submitted On</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="receivedClaimsTable">
+
+                            <tr>
+                                <td colspan="6">
+                                    Claims received for your found items
+                                    will appear here.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Administrator Dashboard -->
+        <section id="adminDashboard" class="dashboard-content" hidden>
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">ADMINISTRATION</p>
+
+                    <h2>Campus overview</h2>
+
+                    <p>
+                        Review item reports, manage claims,
+                        and monitor portal activity.
+                    </p>
+                </div>
+
+                <span class="admin-badge">Administrator</span>
+
+            </div>
+
+
+            <!-- Admin Statistics -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span class="stat-label">Total Items</span>
+                    <strong id="totalItemsCount">0</strong>
+                    <p>All item reports</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Lost Items</span>
+                    <strong id="lostItemsCount">0</strong>
+                    <p>Reported as lost</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Found Items</span>
+                    <strong id="foundItemsCount">0</strong>
+                    <p>Reported as found</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Pending Claims</span>
+                    <strong id="adminPendingClaimsCount">0</strong>
+                    <p>Awaiting review</p>
+                </article>
+
+            </div>
+
+
+            <!-- Manage Items -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Manage item reports</h2>
+
+                        <p>
+                            Review reports and update their status.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminItemsTable">
+
+                            <tr>
+                                <td colspan="5">
+                                    Item reports will appear here.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Manage Claims -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Manage claims</h2>
+
+                        <p>
+                            Monitor submitted claims and their status.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Claimant</th>
+                                <th>Submitted On</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminClaimsTable">
+
+                            <tr>
+                                <td colspan="5">
+                                    Submitted claims will appear here.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Message Area -->
+        <p
+            id="dashboardMessage"
+            class="form-message"
+            aria-live="polite">
+        </p>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Sai University |
+                Campus Lost & Found Portal.
+            </p>
+
+            <a href="index.html">Return to Home ↑</a>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
