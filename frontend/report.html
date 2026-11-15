@@ -7,10 +7,8 @@
 
     <title>Report an Item | Campus Lost & Found</title>
 
-    <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- JavaScript -->
     <script src="js/api.js" defer></script>
     <script src="js/report.js" defer></script>
 </head>
@@ -47,7 +45,6 @@
 
     </header>
 
-
     <main>
 
         <!-- Page Introduction -->
@@ -67,7 +64,6 @@
 
         </section>
 
-
         <!-- Report Form Section -->
         <section class="form-section">
 
@@ -83,7 +79,6 @@
                 </p>
 
             </div>
-
 
             <form id="reportForm" class="item-form">
 
@@ -102,7 +97,6 @@
 
                 </div>
 
-
                 <!-- Item Name -->
                 <div class="form-group">
 
@@ -118,7 +112,6 @@
                         required>
 
                 </div>
-
 
                 <!-- Category -->
                 <div class="form-group">
@@ -138,7 +131,6 @@
 
                 </div>
 
-
                 <!-- Description -->
                 <div class="form-group full-width">
 
@@ -153,7 +145,6 @@
                         required></textarea>
 
                 </div>
-
 
                 <!-- Location -->
                 <div class="form-group">
@@ -173,7 +164,6 @@
 
                 </div>
 
-
                 <!-- Date -->
                 <div class="form-group">
 
@@ -187,11 +177,60 @@
 
                 </div>
 
+                <!-- Image Upload -->
+                <div class="form-group full-width">
+
+                    <label for="itemImageFile">
+                        Upload Item Image (Optional)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="itemImageFile"
+                        name="imageFile"
+                        accept="image/png, image/jpeg, image/webp">
+
+                    <small>
+                        Choose an image directly from your laptop gallery.
+                        Supported formats: JPG, PNG and WEBP.
+                    </small>
+
+                    <!-- Image Preview -->
+                    <div id="imagePreviewContainer" style="display:none; margin-top:15px;">
+
+                        <p><strong>Image Preview</strong></p>
+
+                        <img
+                            id="imagePreview"
+                            src=""
+                            alt="Selected item preview"
+                            style="
+                                display:block;
+                                width:180px;
+                                height:150px;
+                                object-fit:cover;
+                                border-radius:12px;
+                                border:1px solid #ddd;
+                            ">
+
+                        <button
+                            type="button"
+                            id="removeImage"
+                            class="btn btn-outline"
+                            style="margin-top:10px;">
+                            Remove Image
+                        </button>
+
+                    </div>
+
+                </div>
 
                 <!-- Optional Image URL -->
                 <div class="form-group full-width">
 
-                    <label for="itemImage">Item Image URL (Optional)</label>
+                    <label for="itemImage">
+                        Or Paste an Image URL (Optional)
+                    </label>
 
                     <input
                         type="url"
@@ -199,13 +238,7 @@
                         name="image"
                         placeholder="Paste an image URL here">
 
-                    <small>
-                        Add a direct image link if you have one.
-                        Image file uploads can be added later.
-                    </small>
-
                 </div>
-
 
                 <!-- Additional Information -->
                 <div class="form-group full-width">
@@ -222,7 +255,6 @@
 
                 </div>
 
-
                 <!-- Confirmation -->
                 <div class="form-group full-width checkbox-group">
 
@@ -237,7 +269,6 @@
                     </label>
 
                 </div>
-
 
                 <!-- Submit Button -->
                 <div class="form-group full-width">
@@ -258,7 +289,6 @@
             </form>
 
         </section>
-
 
         <!-- Claim Section -->
         <section class="claim-section">
@@ -284,7 +314,6 @@
 
     </main>
 
-
     <!-- Footer -->
     <footer class="footer">
 
@@ -301,5 +330,4 @@
     </footer>
 
 </body>
-
 </html>
