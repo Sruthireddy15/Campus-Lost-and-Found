@@ -1,6 +1,7 @@
 /* ==========================================================
    report.js | Lost and Found Report
    Campus Lost and Found Portal
+   Cloudinary Image Upload
 ========================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -26,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     API.initNav();
 
     /* ======================================================
-       IMAGE PREVIEW
+       IMAGE PREVIEW AND VALIDATION
     ====================================================== */
 
     imageInput?.addEventListener("change", function () {
@@ -78,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         API.setMessage(
             reportMessage,
-            "Image selected successfully. Preview is ready.",
+            "Image selected successfully. Ready to upload!",
             "success"
         );
 
@@ -158,6 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const description = $("#itemDescription")?.value.trim();
         const location = $("#itemLocation")?.value;
         const date = $("#itemDate")?.value;
+
         const image = $("#itemImage")?.value.trim() || "";
 
         const additionalDetails =
@@ -183,17 +185,39 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        /* ----- Check selected file ----- */
+        /* ----- Validate selected image ----- */
 
-        if (imageInput?.files.length > 0 && !image) {
+        const selectedFile = imageInput?.files[0];
 
-            API.setMessage(
-                reportMessage,
-                "Image preview works, but file storage is not connected yet. Please paste an image URL or remove the selected image.",
-                "error"
-            );
+        if (selectedFile) {
 
-            return;
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(selectedFile.type)) {
+
+                API.setMessage(
+                    reportMessage,
+                    "Please select a JPG, PNG or WEBP image.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (selectedFile.size > 5 * 1024 * 1024) {
+
+                API.setMessage(
+                    reportMessage,
+                    "Image size must be less than 5 MB.",
+                    "error"
+                );
+
+                return;
+            }
         }
 
         /* ----- Combine descriptions ----- */
@@ -202,42 +226,59 @@ document.addEventListener("DOMContentLoaded", () => {
             ? `${description}\nAdditional details: ${additionalDetails}`
             : description;
 
-        /* ----- Prepare report data ----- */
+        /* ==================================================
+           CREATE FORMDATA
+        ================================================== */
 
-        const reportData = {
+        const formData = new FormData();
 
-            itemName: itemName,
+        formData.append("itemName", itemName);
 
-            category: category,
+        formData.append("category", category);
 
-            description: finalDescription,
+        formData.append("description", finalDescription);
 
-            location: location,
+        formData.append("location", location);
 
-            date: date,
+        formData.append("date", date);
 
-            itemType: itemType === "lost" ? "Lost" : "Found",
+        formData.append(
+            "itemType",
+            itemType === "lost" ? "Lost" : "Found"
+        );
 
-            image: image
+        // Send selected image file to backend
+        if (selectedFile) {
 
-        };
+            formData.append("image", selectedFile);
 
-        /* ----- Send report to backend ----- */
+        } else {
+
+            // Use image URL if no local file was selected
+            formData.append("image", image);
+
+        }
+
+        /* ==================================================
+           SEND REPORT TO BACKEND
+        ================================================== */
+
+        const submitButton = reportForm.querySelector(
+            'button[type="submit"]'
+        );
 
         try {
 
-            const submitButton = reportForm.querySelector(
-                'button[type="submit"]'
-            );
-
             if (submitButton) {
                 submitButton.disabled = true;
-                submitButton.textContent = "Submitting...";
+                submitButton.textContent = "Uploading...";
             }
 
             API.setMessage(
                 reportMessage,
-                "Submitting your report...",
+                selectedFile
+                    ? "Uploading image and submitting your report..."
+                    : "Submitting your report...",
                 "success"
             );
 
@@ -245,7 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 method: "POST",
 
-                body: JSON.stringify(reportData)
+                body: formData
 
             });
 
@@ -254,6 +295,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 result.message || "Your report was submitted successfully!",
                 "success"
             );
+
+            /* ----- Reset form ----- */
 
             reportForm.reset();
 
@@ -270,6 +313,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 previewContainer.style.display = "none";
             }
 
+            /* ----- Redirect to homepage ----- */
+
             setTimeout(() => {
                 window.location.href = "index.html";
             }, 1800);
@@ -285,10 +330,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
         } finally {
-
-            const submitButton = reportForm.querySelector(
-                'button[type="submit"]'
-            );
 
             if (submitButton) {
                 submitButton.disabled = false;

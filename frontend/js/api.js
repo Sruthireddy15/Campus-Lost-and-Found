@@ -31,11 +31,10 @@ const API = {
         window.location.href = "auth.html";
     },
 
-    // Common request function
+    // Common request function (supports JSON and FormData)
     async request(endpoint, options = {}) {
 
         const headers = {
-            "Content-Type": "application/json",
             ...options.headers
         };
 
@@ -43,6 +42,11 @@ const API = {
 
         if (token) {
             headers.Authorization = `Bearer ${token}`;
+        }
+
+        // Set JSON content type only for non-FormData requests
+        if (!(options.body instanceof FormData)) {
+            headers["Content-Type"] = "application/json";
         }
 
         const response = await fetch(
@@ -190,99 +194,102 @@ const API = {
         });
     },
 
+    // Custom text input modal
     askText(title, message, buttonText) {
 
-    return new Promise((resolve) => {
+        return new Promise((resolve) => {
 
-        const overlay = document.createElement('div');
+            const overlay = document.createElement("div");
 
-        overlay.style.cssText = `
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.65);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 99999;
-            padding: 20px;
-        `;
+            overlay.style.cssText = `
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.65);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 99999;
+                padding: 20px;
+            `;
 
-        overlay.innerHTML = `
-            <div style="
-                background: white;
-                padding: 28px;
-                border-radius: 18px;
-                width: 100%;
-                max-width: 420px;
-                font-family: Arial, sans-serif;
-            ">
-
-                <h2 style="margin-top:0">${this.esc(title)}</h2>
-
-                <p>${this.esc(message)}</p>
-
-                <textarea
-                    id="claimInput"
-                    placeholder="Enter your ownership details..."
-                    style="
-                        width:100%;
-                        height:110px;
-                        padding:12px;
-                        box-sizing:border-box;
-                        border:1px solid #ccc;
-                        border-radius:10px;
-                        resize:vertical;
-                    "
-                ></textarea>
-
+            overlay.innerHTML = `
                 <div style="
-                    display:flex;
-                    justify-content:flex-end;
-                    gap:10px;
-                    margin-top:18px;
+                    background: white;
+                    padding: 28px;
+                    border-radius: 18px;
+                    width: 100%;
+                    max-width: 420px;
+                    font-family: Arial, sans-serif;
                 ">
 
-                    <button id="cancelClaim"
-                        style="padding:10px 18px; cursor:pointer;">
-                        Cancel
-                    </button>
+                    <h2 style="margin-top:0">
+                        ${this.esc(title)}
+                    </h2>
 
-                    <button id="submitClaim"
+                    <p>${this.esc(message)}</p>
+
+                    <textarea
+                        id="claimInput"
+                        placeholder="Enter your ownership details..."
                         style="
-                            padding:10px 18px;
-                            background:#ffc928;
-                            border:1px solid #172c52;
-                            border-radius:8px;
-                            cursor:pointer;
-                        ">
-                        ${this.esc(buttonText || 'Submit')}
-                    </button>
+                            width:100%;
+                            height:110px;
+                            padding:12px;
+                            box-sizing:border-box;
+                            border:1px solid #ccc;
+                            border-radius:10px;
+                            resize:vertical;
+                        "
+                    ></textarea>
+
+                    <div style="
+                        display:flex;
+                        justify-content:flex-end;
+                        gap:10px;
+                        margin-top:18px;
+                    ">
+
+                        <button id="cancelClaim"
+                            style="padding:10px 18px; cursor:pointer;">
+                            Cancel
+                        </button>
+
+                        <button id="submitClaim"
+                            style="
+                                padding:10px 18px;
+                                background:#ffc928;
+                                border:1px solid #172c52;
+                                border-radius:8px;
+                                cursor:pointer;
+                            ">
+                            ${this.esc(buttonText || "Submit")}
+                        </button>
+
+                    </div>
 
                 </div>
+            `;
 
-            </div>
-        `;
+            document.body.appendChild(overlay);
 
-        document.body.appendChild(overlay);
+            const textarea = overlay.querySelector("#claimInput");
 
-        const textarea = overlay.querySelector('#claimInput');
+            textarea.focus();
 
-        textarea.focus();
+            overlay.querySelector("#cancelClaim").onclick = () => {
+                overlay.remove();
+                resolve(null);
+            };
 
-        overlay.querySelector('#cancelClaim').onclick = () => {
-            overlay.remove();
-            resolve(null);
-        };
+            overlay.querySelector("#submitClaim").onclick = () => {
+                const value = textarea.value;
+                overlay.remove();
+                resolve(value);
+            };
 
-        overlay.querySelector('#submitClaim').onclick = () => {
-            const value = textarea.value;
-            overlay.remove();
-            resolve(value);
-        };
+        });
 
-    });
-
-}
+    }
 
 };
 

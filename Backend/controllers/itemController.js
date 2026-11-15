@@ -1,10 +1,40 @@
 const Item = require("../models/Item");
+const cloudinary = require("../config/cloudinary");
+
+// Upload image to Cloudinary
+const uploadToCloudinary = (fileBuffer) => {
+    return new Promise((resolve, reject) => {
+        const uploadStream = cloudinary.uploader.upload_stream(
+            {
+                folder: "campus-lost-and-found"
+            },
+            (error, result) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(result);
+                }
+            }
+        );
+
+        uploadStream.end(fileBuffer);
+    });
+};
 
 // Create item
 const createItem = async (req, res) => {
     try {
+        let imageUrl = req.body.image || "";
+
+        // Upload selected image if available
+        if (req.file) {
+            const result = await uploadToCloudinary(req.file.buffer);
+            imageUrl = result.secure_url;
+        }
+
         const newItem = new Item({
             ...req.body,
+            image: imageUrl,
             reportedBy: req.user._id
         });
 
