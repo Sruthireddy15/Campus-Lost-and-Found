@@ -3,7 +3,7 @@
    Campus Lost and Found Portal
 ========================================= */
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://campus-lost-and-found-sk2u.onrender.com/api";
 
 const API = {
 

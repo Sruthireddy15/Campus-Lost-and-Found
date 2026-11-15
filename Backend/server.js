@@ -6,17 +6,24 @@ const connectDB = require("./config/db");
 
 const app = express();
 
+// =========================================
 // CORS Configuration
+// =========================================
+
 app.use(cors({
     origin: [
         "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "http://localhost:5500",
+        "https://campus-lost-and-found-frontend-uaz8.onrender.com"
     ],
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
+// =========================================
 // Middleware
+// =========================================
+
 app.use(express.json());
 
 // Request Logger
@@ -25,13 +32,20 @@ app.use((req, res, next) => {
     next();
 });
 
-// Import routes
+// =========================================
+// Import Routes
+// =========================================
+
 const itemRoutes = require("./routes/itemRoutes");
 const authRoutes = require("./routes/authRoutes");
 const claimRoutes = require("./routes/claimRoutes");
 
-// Routes
+// =========================================
+// API Routes
+// =========================================
+
 app.use("/api/items", itemRoutes);
+
 app.use("/api/auth", authRoutes);
 
 app.use("/api/claims", (req, res, next) => {
@@ -39,20 +53,29 @@ app.use("/api/claims", (req, res, next) => {
     next();
 }, claimRoutes);
 
-// Home route
+// =========================================
+// Home Route
+// =========================================
+
 app.get("/", (req, res) => {
     res.send("Campus Lost and Found Backend is Running!");
 });
 
-// Test route
+// Test Route
 app.get("/test", (req, res) => {
     res.send("Test route is working!");
 });
 
-// Server port
+// =========================================
+// Server Port
+// =========================================
+
 const PORT = process.env.PORT || 5000;
 
-// Start server
+// =========================================
+// Start Server
+// =========================================
+
 const startServer = async () => {
     try {
         await connectDB();
