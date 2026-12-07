@@ -64,7 +64,7 @@
 
         </section>
 
-        <!-- Report Form Section -->
+        <!-- Report Form -->
         <section class="form-section">
 
             <div class="form-heading">
@@ -180,23 +180,71 @@
                 <!-- Image Upload -->
                 <div class="form-group full-width">
 
-                    <label for="itemImageFile">
-                        Upload Item Image (Optional)
-                    </label>
+                    <label>Upload Item Image (Optional)</label>
 
+                    <!-- Single Upload Button -->
+                    <button
+                        type="button"
+                        id="openImageOptions"
+                        class="btn btn-primary">
+
+                        📷 Upload Item Image
+
+                    </button>
+
+                    <small>
+                        Take a new photo using your camera or select
+                        an existing picture from your gallery.
+                    </small>
+
+                    <!-- Image Selection Menu -->
+                    <div
+                        id="imageOptions"
+                        style="
+                            display:none;
+                            margin-top:15px;
+                            padding:20px;
+                            border:1px solid #ddd;
+                            border-radius:12px;
+                            background:#f8faff;
+                        ">
+
+                        <p><strong>Choose how to upload your image</strong></p>
+
+                        <button
+                            type="button"
+                            id="takePhoto"
+                            class="btn btn-primary"
+                            style="margin:8px 5px 8px 0;">
+
+                            📷 Take Live Photo
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="chooseGallery"
+                            class="btn btn-outline"
+                            style="margin:8px 5px;">
+
+                            🖼️ Choose from Gallery
+
+                        </button>
+
+                    </div>
+
+                    <!-- Same File Input for Both Options -->
                     <input
                         type="file"
                         id="itemImageFile"
                         name="imageFile"
-                        accept="image/png, image/jpeg, image/webp">
-
-                    <small>
-                        Choose an image directly from your laptop gallery.
-                        Supported formats: JPG, PNG and WEBP.
-                    </small>
+                        accept="image/png, image/jpeg, image/webp"
+                        style="display:none;">
 
                     <!-- Image Preview -->
-                    <div id="imagePreviewContainer" style="display:none; margin-top:15px;">
+                    <div
+                        id="imagePreviewContainer"
+                        style="display:none; margin-top:15px;">
 
                         <p><strong>Image Preview</strong></p>
 
@@ -208,7 +256,8 @@
                                 display:block;
                                 width:180px;
                                 height:150px;
-                                object-fit:cover;
+                                object-fit:contain;
+                                background:#f5f7fb;
                                 border-radius:12px;
                                 border:1px solid #ddd;
                             ">
@@ -218,7 +267,9 @@
                             id="removeImage"
                             class="btn btn-outline"
                             style="margin-top:10px;">
+
                             Remove Image
+
                         </button>
 
                     </div>
@@ -270,19 +321,22 @@
 
                 </div>
 
-                <!-- Submit Button -->
+                <!-- Submit -->
                 <div class="form-group full-width">
 
                     <button
                         type="submit"
                         class="btn btn-primary form-submit">
+
                         Submit Report →
+
                     </button>
 
                     <p
                         id="reportMessage"
                         class="form-message"
-                        aria-live="polite"></p>
+                        aria-live="polite">
+                    </p>
 
                 </div>
 
@@ -328,6 +382,57 @@
         </div>
 
     </footer>
+
+    <!-- Image Selection JavaScript -->
+    <script>
+
+        const openImageOptions =
+            document.getElementById("openImageOptions");
+
+        const imageOptions =
+            document.getElementById("imageOptions");
+
+        const itemImageFile =
+            document.getElementById("itemImageFile");
+
+        const takePhoto =
+            document.getElementById("takePhoto");
+
+        const chooseGallery =
+            document.getElementById("chooseGallery");
+
+        openImageOptions.addEventListener("click", function () {
+
+            imageOptions.style.display =
+                imageOptions.style.display === "none"
+                    ? "block"
+                    : "none";
+
+        });
+
+        // Open Camera
+        takePhoto.addEventListener("click", function () {
+
+            itemImageFile.setAttribute("capture", "environment");
+            
+            imageOptions.style.display = "none";
+
+            itemImageFile.click();
+
+        });
+
+        // Open Gallery
+        chooseGallery.addEventListener("click", function () {
+
+            itemImageFile.removeAttribute("capture");
+
+            imageOptions.style.display = "none";
+
+            itemImageFile.click();
+
+        });
+
+    </script>
 
 </body>
 </html>
