@@ -64,7 +64,7 @@
 
         </section>
 
-        <!-- Report Form -->
+        <!-- Report Form Section -->
         <section class="form-section">
 
             <div class="form-heading">
@@ -182,64 +182,34 @@
 
                     <label>Upload Item Image (Optional)</label>
 
-                    <!-- Single Upload Button -->
-                    <button
-                        type="button"
-                        id="openImageOptions"
-                        class="btn btn-primary">
+                    <!-- Gallery Upload -->
+                    <label for="itemImageFile">
+                        Choose from Gallery
+                    </label>
 
-                        📷 Upload Item Image
-
-                    </button>
-
-                    <small>
-                        Take a new photo using your camera or select
-                        an existing picture from your gallery.
-                    </small>
-
-                    <!-- Image Selection Menu -->
-                    <div
-                        id="imageOptions"
-                        style="
-                            display:none;
-                            margin-top:15px;
-                            padding:20px;
-                            border:1px solid #ddd;
-                            border-radius:12px;
-                            background:#f8faff;
-                        ">
-
-                        <p><strong>Choose how to upload your image</strong></p>
-
-                        <button
-                            type="button"
-                            id="takePhoto"
-                            class="btn btn-primary"
-                            style="margin:8px 5px 8px 0;">
-
-                            📷 Take Live Photo
-
-                        </button>
-
-                        <button
-                            type="button"
-                            id="chooseGallery"
-                            class="btn btn-outline"
-                            style="margin:8px 5px;">
-
-                            🖼️ Choose from Gallery
-
-                        </button>
-
-                    </div>
-
-                    <!-- Same File Input for Both Options -->
                     <input
                         type="file"
                         id="itemImageFile"
                         name="imageFile"
-                        accept="image/png, image/jpeg, image/webp"
-                        style="display:none;">
+                        accept="image/png, image/jpeg, image/webp">
+
+                    <!-- Camera Upload -->
+                    <label for="itemCameraFile" style="margin-top:15px;">
+                        Take a Live Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="itemCameraFile"
+                        name="cameraFile"
+                        accept="image/*"
+                        capture="environment">
+
+                    <small>
+                        Choose an existing image from your gallery
+                        or take a new photo using your phone camera.
+                        Supported formats: JPG, PNG and WEBP.
+                    </small>
 
                     <!-- Image Preview -->
                     <div
@@ -321,7 +291,7 @@
 
                 </div>
 
-                <!-- Submit -->
+                <!-- Submit Button -->
                 <div class="form-group full-width">
 
                     <button
@@ -382,57 +352,6 @@
         </div>
 
     </footer>
-
-    <!-- Image Selection JavaScript -->
-    <script>
-
-        const openImageOptions =
-            document.getElementById("openImageOptions");
-
-        const imageOptions =
-            document.getElementById("imageOptions");
-
-        const itemImageFile =
-            document.getElementById("itemImageFile");
-
-        const takePhoto =
-            document.getElementById("takePhoto");
-
-        const chooseGallery =
-            document.getElementById("chooseGallery");
-
-        openImageOptions.addEventListener("click", function () {
-
-            imageOptions.style.display =
-                imageOptions.style.display === "none"
-                    ? "block"
-                    : "none";
-
-        });
-
-        // Open Camera
-        takePhoto.addEventListener("click", function () {
-
-            itemImageFile.setAttribute("capture", "environment");
-            
-            imageOptions.style.display = "none";
-
-            itemImageFile.click();
-
-        });
-
-        // Open Gallery
-        chooseGallery.addEventListener("click", function () {
-
-            itemImageFile.removeAttribute("capture");
-
-            imageOptions.style.display = "none";
-
-            itemImageFile.click();
-
-        });
-
-    </script>
 
 </body>
 </html>

@@ -17,12 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const previewContainer = $("#imagePreviewContainer");
     const removeImage = $("#removeImage");
 
-    // Image selection elements
-    const openImageOptions = $("#openImageOptions");
-    const imageOptions = $("#imageOptions");
-    const takePhoto = $("#takePhoto");
-    const chooseGallery = $("#chooseGallery");
-
     let selectedImageURL = null;
 
     if (!window.API) {
@@ -31,44 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     API.initNav();
-
-    /* ======================================================
-       IMAGE SELECTION MENU
-    ====================================================== */
-
-    // Open or close image selection menu
-    openImageOptions?.addEventListener("click", () => {
-
-        imageOptions.style.display =
-            imageOptions.style.display === "none"
-                ? "block"
-                : "none";
-
-    });
-
-    // Take a live photo
-    takePhoto?.addEventListener("click", () => {
-
-        imageOptions.style.display = "none";
-
-        // Ask supported mobile browsers to use the rear camera
-        imageInput.setAttribute("capture", "environment");
-
-        imageInput.click();
-
-    });
-
-    // Choose an existing image from gallery
-    chooseGallery?.addEventListener("click", () => {
-
-        imageOptions.style.display = "none";
-
-        // Remove camera preference to open the normal file picker
-        imageInput.removeAttribute("capture");
-
-        imageInput.click();
-
-    });
 
     /* ======================================================
        IMAGE PREVIEW AND VALIDATION
@@ -117,10 +73,8 @@ document.addEventListener("DOMContentLoaded", () => {
         selectedImageURL = URL.createObjectURL(file);
 
         if (imagePreview && previewContainer) {
-
             imagePreview.src = selectedImageURL;
             previewContainer.style.display = "block";
-
         }
 
         API.setMessage(
@@ -139,14 +93,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (imageInput) {
             imageInput.value = "";
-            imageInput.removeAttribute("capture");
         }
 
         if (selectedImageURL) {
-
             URL.revokeObjectURL(selectedImageURL);
             selectedImageURL = null;
-
         }
 
         if (imagePreview) {
@@ -180,13 +131,11 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         if (reportForm) {
-
             reportForm.querySelectorAll(
                 "input, select, textarea, button"
             ).forEach(element => {
                 element.disabled = true;
             });
-
         }
 
         setTimeout(() => {
@@ -269,7 +218,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 return;
             }
-
         }
 
         /* ----- Combine descriptions ----- */
@@ -299,7 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
             itemType === "lost" ? "Lost" : "Found"
         );
 
-        // Upload selected camera or gallery image
+        // Send selected image file to backend
         if (selectedFile) {
 
             formData.append("image", selectedFile);
@@ -322,10 +270,8 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
 
             if (submitButton) {
-
                 submitButton.disabled = true;
                 submitButton.textContent = "Uploading...";
-
             }
 
             API.setMessage(
@@ -346,8 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             API.setMessage(
                 reportMessage,
-                result.message ||
-                    "Your report was submitted successfully!",
+                result.message || "Your report was submitted successfully!",
                 "success"
             );
 
@@ -356,10 +301,8 @@ document.addEventListener("DOMContentLoaded", () => {
             reportForm.reset();
 
             if (selectedImageURL) {
-
                 URL.revokeObjectURL(selectedImageURL);
                 selectedImageURL = null;
-
             }
 
             if (imagePreview) {
@@ -368,14 +311,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (previewContainer) {
                 previewContainer.style.display = "none";
-            }
-
-            if (imageOptions) {
-                imageOptions.style.display = "none";
-            }
-
-            if (imageInput) {
-                imageInput.removeAttribute("capture");
             }
 
             /* ----- Redirect to homepage ----- */
@@ -397,10 +332,8 @@ document.addEventListener("DOMContentLoaded", () => {
         } finally {
 
             if (submitButton) {
-
                 submitButton.disabled = false;
                 submitButton.textContent = "Submit Report →";
-
             }
 
         }
