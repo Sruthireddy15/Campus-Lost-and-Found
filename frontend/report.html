@@ -180,11 +180,8 @@
                 <!-- Image Upload -->
                 <div class="form-group full-width">
 
-                    <label>Upload Item Image (Optional)</label>
-
-                    <!-- Gallery Upload -->
                     <label for="itemImageFile">
-                        Choose from Gallery
+                        Upload Item Image (Optional)
                     </label>
 
                     <input
@@ -193,28 +190,13 @@
                         name="imageFile"
                         accept="image/png, image/jpeg, image/webp">
 
-                    <!-- Camera Upload -->
-                    <label for="itemCameraFile" style="margin-top:15px;">
-                        Take a Live Photo
-                    </label>
-
-                    <input
-                        type="file"
-                        id="itemCameraFile"
-                        name="cameraFile"
-                        accept="image/*"
-                        capture="environment">
-
                     <small>
-                        Choose an existing image from your gallery
-                        or take a new photo using your phone camera.
+                        Choose an image directly from your laptop gallery.
                         Supported formats: JPG, PNG and WEBP.
                     </small>
 
                     <!-- Image Preview -->
-                    <div
-                        id="imagePreviewContainer"
-                        style="display:none; margin-top:15px;">
+                    <div id="imagePreviewContainer" style="display:none; margin-top:15px;">
 
                         <p><strong>Image Preview</strong></p>
 
@@ -226,8 +208,7 @@
                                 display:block;
                                 width:180px;
                                 height:150px;
-                                object-fit:contain;
-                                background:#f5f7fb;
+                                object-fit:cover;
                                 border-radius:12px;
                                 border:1px solid #ddd;
                             ">
@@ -237,9 +218,7 @@
                             id="removeImage"
                             class="btn btn-outline"
                             style="margin-top:10px;">
-
                             Remove Image
-
                         </button>
 
                     </div>
@@ -297,16 +276,13 @@
                     <button
                         type="submit"
                         class="btn btn-primary form-submit">
-
                         Submit Report →
-
                     </button>
 
                     <p
                         id="reportMessage"
                         class="form-message"
-                        aria-live="polite">
-                    </p>
+                        aria-live="polite"></p>
 
                 </div>
 
